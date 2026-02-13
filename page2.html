@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Message for you HAHAH ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+  color:white;
+  padding:20px;
+}
+
+#text{
+  max-width:500px;
+  min-height:120px;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 20px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+  z-index:2;
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{ transform:translateY(0); opacity:1; }
+  100%{ transform:translateY(-110vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>I Love You Bigtime! ❤️</h1>
+
+<p id="text"></p>
+
+<button onclick="location.href='page3.html'">
+See Our Memory 📸
+</button>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- TYPING EFFECT -->
+<script>
+const message = "Thank you for loving me, for staying, and for making me happy every day. You are my favorite person, my safe place, and my best friend. Happy Valentine’s Day, my love! 💕";
+let i = 0;
+
+function typing(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typing, 40);
+  }
+}
+typing();
+
+/* hearts */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random()*3+3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{ heart.remove(); }, 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>

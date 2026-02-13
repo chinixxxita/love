@@ -1,0 +1,187 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<title>Our Memories ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #ff9a9e, #fecfef);
+  color:white;
+  text-align:center;
+}
+
+.heart-frame{
+  width:260px;
+  height:260px;
+  transform: rotate(-45deg);
+  overflow:hidden;
+  position:relative;
+}
+
+.heart-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform: rotate(45deg);
+  filter: grayscale(100%);
+  opacity:0;
+  transition: opacity 1s ease, filter 1s ease;
+}
+
+.show{
+  opacity:1 !important;
+  filter: grayscale(0%) !important;
+}
+
+#date{
+  margin-top:15px;
+  font-size:14px;
+  opacity:0.9;
+}
+
+#caption{
+  font-size:16px;
+  max-width:300px;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{ transform:translateY(0); opacity:1; }
+  100%{ transform:translateY(-110vh); opacity:0; }
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="title">Our Beautiful Memories 💞</h2>
+
+<div class="heart-frame">
+  <img id="slide" src="1.jpg">
+</div>
+
+<div id="date"></div>
+<div id="caption"></div>
+
+<button id="replay" style="display:none;">Replay 🔁</button>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ===== EDIT THIS PART =====
+const total = 15;
+
+const dates = [
+"Anniversarry 💕",
+"Night Ride 🎬",
+"Beach day 🌊",
+"Food trip 🍔",
+"First Anniv",
+"Mhie at Dhie??",
+"My favorite day ❤️",
+"Trip together ✈️",
+"Rides",
+"Smile I love 😊",
+"Another memory 💖",
+"Adventure day 🌄",
+"You",
+"Me",
+"Today & always 💍"
+];
+
+const captions = [
+"Nervous but happy.",
+"I didn't want the night to end.",
+"Sun, sea, and you.",
+"Every meal is better with you.",
+"Celebrating you.",
+"Ack iloveyou ",
+"My comfort person.",
+"Anywhere with you.",
+"My favorite faces.",
+"You make life lighter.",
+"So many memories.",
+"Let's go everywhere together.",
+"I love our laughs.",
+"Stay with me forever.",
+"I will always choose you."
+];
+// ==========================
+
+let current = 0;
+const img = document.getElementById("slide");
+
+function showSlide(){
+  if(current < total){
+    img.classList.remove("show");
+
+    setTimeout(()=>{
+      img.src = (current+1) + ".jpg";
+      document.getElementById("date").innerText = dates[current];
+      document.getElementById("caption").innerText = captions[current];
+      img.classList.add("show");
+    },500);
+
+    current++;
+  } else {
+    document.getElementById("title").innerText = "I will love you forever ❤️";
+    document.getElementById("date").style.display="none";
+    document.getElementById("caption").innerText = "Thank you for being my always. 💞";
+    document.getElementById("replay").style.display="block";
+  }
+}
+
+setInterval(showSlide, 3000);
+
+document.getElementById("replay").onclick = () => {
+  current = 0;
+  location.reload();
+};
+
+// surprise message bago matapos
+setTimeout(()=>{
+  alert("One more thing… I’m so lucky to have you 💕");
+}, (total-2) * 3000);
+
+// floating hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random()*3+3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(()=>{ heart.remove(); }, 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>

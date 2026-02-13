@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+}
+
+/* button */
+button{
+  padding:15px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+  z-index:2;
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  color:#ff4d6d;
+  animation: float 6s linear infinite;
+  font-size:20px;
+}
+
+@keyframes float{
+  0%{ transform:translateY(0); opacity:1; }
+  100%{ transform:translateY(-110vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="z-index:2;">Hi Love 💕</h1>
+<p style="z-index:2;">I made something for you...</p>
+
+<button onclick="location.href='page2.html'">
+Open Your Gift 🎁
+</button>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+  <source src="mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HEARTS SCRIPT -->
+<script>
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random()*3+3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{ heart.remove(); }, 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
